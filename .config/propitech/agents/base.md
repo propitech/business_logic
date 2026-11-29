@@ -63,9 +63,8 @@ and overrides this file. Reference a rule by its `{#slug}` anchor
   reporting a partial pass, and never report done on a gate you did not run.
   Which commands make up the suite is stack-specific (e.g. `rails.md#gates`).
   (`agentic-workflow:gates`)
-- **Run each gate as its own unpiped command.** A pipe (`… | tail -1`) reports
-  its last stage, so a failure reads as green, and `&&` does not rescue it.
-  (`agentic-workflow:gates`)
+- **Run each gate as its own unpiped command**, never through a pipe such as
+  `… | tail -1`, with or without a trailing `&&`. (`agentic-workflow:gates`)
 - **Design is a gate, not a garnish.** Reach for the design system's token or
   component before a raw utility class (a `Design::*` chain before a Tailwind
   utility), never hardcode a colour, match the locked direction, and run the
@@ -225,7 +224,7 @@ The agent **must never**, regardless of permission:
   human-launched reviewer session or by the `gh-reviewer` agent through the
   reviewer wrapper. The authoring session and the coder never fetch the
   reviewer credential; the hub's doctor check runs the wrapper's `whoami` as
-  a child process, so the token never reaches the hub's context. A session
+  a child process and never reads the token itself. A session
   blocked on its own review stays blocked and says so
   (`agentic-workflow:cross-review-reviewer`). {#review-identity}
 - **Write a session URL onto a durable surface.** No
