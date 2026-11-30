@@ -18,7 +18,7 @@ gem "rspec_junit_formatter"
 gem "rspec-rails", "~> 8.1"
 gem "rubocop", "~> 1.92"
 gem "rubocop-rake", "~> 0.7"
-gem "rubocop-rspec", "~> 3.10"
+gem "rubocop-rspec", "~> 3.11"
 gem "rubocop-rspec_rails"
 gem "rubocop-thread_safety", "~> 0.8.0"
 gem "simplecov", require: false
