@@ -197,7 +197,7 @@ The agent **must pause and confirm** before:
   `ai/*` branch (`--force-with-lease` included) and opening its pull request
   once gates pass and any local peer clears it, on disclosure, never a bare
   `--force` or another's branch (`agentic-workflow:pr-cadence`); and a
-  **staging** deploy on the terms below.
+  **staging**/**review** deploy on the terms below.
 - Disabling a test, a linter, or a security finding.
 
 Nothing checks the rest of this list; it is the agent's own discipline.
@@ -205,9 +205,9 @@ Nothing checks the rest of this list; it is the agent's own discipline.
 The agent **must never**, regardless of permission:
 
 - Run a **production** deploy command; a hook denies `kamal` outside
-  staging. A **staging** deploy is pre-authorized on disclosure, not
-  permission: say so first, report what happened. A deploy touching a
-  production destination is production, whatever its name; if unsure, stop.
+  **staging**/**review**, pre-authorized on disclosure, not permission: say
+  so first, report the result. A deploy touching a production destination
+  is production, whatever its name; if unsure, stop.
 - Force-push to a protected branch.
 - Merge a pull request with `--admin`, bypassing branch protection, or arm
   auto-merge unasked (`agentic-workflow:pr-cadence`).
