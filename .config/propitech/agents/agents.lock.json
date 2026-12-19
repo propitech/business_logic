@@ -1,7 +1,7 @@
 {
-  "baselineVersion": "3.22.0",
+  "baselineVersion": "3.23.0",
   "source": {
-    "ref": "agents-baseline-v3.22.0"
+    "ref": "agents-baseline-v3.23.0"
   },
   "layers": [
     "base",
@@ -20,6 +20,7 @@
       "design-methodology",
       "discovery-sync",
       "document-notion",
+      "engineering-assessment",
       "flagged-todo",
       "gates",
       "landing-handover",
