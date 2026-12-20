@@ -932,6 +932,7 @@ Release a new version: bump `lib/business_logic/version.rb`, then
 Bug reports and pull requests welcome on GitHub at
 <https://github.com/propitech/business_logic>. Contributors are
 expected to follow the [code of conduct](https://github.com/propitech/business_logic/blob/main/CODE_OF_CONDUCT.md).
+Shared architecture decisions live in the private [`propitech/adr`](https://github.com/propitech/adr) repository.
 
 ## License
 
