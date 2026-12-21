@@ -35,10 +35,19 @@ jobs:
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
-      - name: Run the default task
+      - name: Run the specs
         env:
           CI: true
-        run: bundle exec rake
+        run: bundle exec rake spec
+
+      # Lint output does not depend on the Ruby version, so rubocop and reek
+      # run once. Keep this condition on the newest Ruby in the matrix: when
+      # 4.0.10 leaves the matrix, move it to the new newest entry.
+      - name: Run rubocop and reek
+        if: matrix.ruby == '4.0.10'
+        env:
+          CI: true
+        run: bundle exec rake rubocop reek
 
       # The formatter's coverage.json, not .resultset.json: simplecov 1.x
       # writes only the files a worker loaded into the resultset and lists the
