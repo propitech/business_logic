@@ -47,8 +47,8 @@ and overrides this file. Reference a rule by its `{#slug}` anchor
   library, browser, protocol), save two exceptions below; it
   never narrates** callers, history, plans, or what a migration or
   reviewer did. An in-repo reason (caller, merged migration,
-  invariant) goes in a test's failure message or `docs/`; a test
-  pins any shape it forces.
+  invariant) goes in a test's failure message where a test pins it,
+  else the pull request or the Linear issue.
 - **A comment a tool reads or writes is a directive, not prose**: a shebang,
   `# frozen_string_literal: true`, `<!-- prettier-ignore -->`, a generated
   annotation block. Leave one where the tool expects it; regenerate rather
@@ -56,8 +56,10 @@ and overrides this file. Reference a rule by its `{#slug}` anchor
   A comment whose removal changes only what a tool reports
   is silencing, not a directive.
 - **Design rationale never lives in code** (a test's failure message
-  is not rationale): it goes to the pull request, Linear issue, or
-  Notion decision record. Exceptions: a tool-config settlement note
+  is not rationale): it goes to the pull request or Linear issue;
+  a decision goes to `propitech/adr` where it affects every
+  Propitech repository, else to Notion (the domain page's Key decisions
+  or Engineering best practices). Exceptions: a tool-config settlement note
   and a migration's safety argument.
 - **Run every gate before reporting done**, iterating to green rather than
   reporting a partial pass, and never report done on a gate you did not run.
@@ -258,8 +260,9 @@ Write knowledge down where it will be found, never only in the chat session:
 - **Each kind of knowledge has one source of truth**: the repository,
   reachable from its README, for how to build the thing (stack, layering,
   gates, run lifecycle, conventions);
-  Notion for the product and the durable decisions, where a shipped feature
-  is written up and a material decision is recorded when made, not
+  `propitech/adr` for an architecture decision that affects every Propitech
+  repository; Notion for the product and every other durable decision, where a
+  shipped feature is written up and a decision is recorded when made, not
   remembered (`agentic-workflow:document-notion`);
   Claude Design for the design, where canvases win over code, harvesting
   direction only, never an HTML export
@@ -268,7 +271,7 @@ Write knowledge down where it will be found, never only in the chat session:
   each repo.
 - **A document describes the system in the present tense.** Git,
   the pull request, and Linear hold the sequence of events; the decision
-  record holds the *why*.
+  homes above hold the *why*.
 - **Documentation ships with the change**, in the pull request that changes
   the behaviour; a stale document is worse than a missing one, so fix it or
   delete it. History earns a place in a document only as the justification of
@@ -316,5 +319,5 @@ project's deltas ([Operating principles](#operating-principles)).
 - **Change a shared rule upstream** in `propitech/claude-plugins`.
 - **Agent memory keeps only machine-local, non-shareable facts.** Before
   saving a shareable one, alert the user and propose its owning home: a
-  skill or baseline fragment, the project's deltas, the repo's `docs/`, or
+  skill or baseline fragment, the project's deltas, the repo's README, or
   Notion (`AGENTS.md#documentation`).
