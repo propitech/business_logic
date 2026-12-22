@@ -1,6 +1,6 @@
 <!-- AGENTS.md — generated. Do not hand-edit this file.                      -->
 <!-- Run `bin/agents-render` to regenerate from cache + deltas.              -->
-<!-- Baseline: agents-baseline-v3.25.0 (source: agents-baseline-v3.25.0)                  -->
+<!-- Baseline: agents-baseline-v3.26.0 (source: agents-baseline-v3.26.0)                  -->
 <!-- Project rules: .config/propitech/agents/deltas.md                       -->
 
 # Propitech agent baseline: org-base
@@ -63,9 +63,10 @@ and overrides this file. Reference a rule by its `{#slug}` anchor
 - **Design rationale never lives in code** (a test's failure message
   is not rationale): it goes to the pull request or Linear issue;
   a decision goes to `propitech/adr` where it affects every
-  Propitech repository, else to Notion (the domain page's Key decisions
-  or Engineering best practices). Exceptions: a tool-config settlement note
-  and a migration's safety argument.
+  Propitech repository; an architecture decision that affects one repository
+  goes in that repository's `docs/adr/`; any other goes to Notion (the domain
+  page's Key decisions or Engineering best practices). Exceptions: a
+  tool-config settlement note and a migration's safety argument.
 - **Run every gate before reporting done**, iterating to green rather than
   reporting a partial pass, and never report done on a gate you did not run.
   Which commands make up the suite is stack-specific (e.g. `rails.md#gates`).
@@ -266,9 +267,10 @@ Write knowledge down where it will be found, never only in the chat session:
   reachable from its README, for how to build the thing (stack, layering,
   gates, run lifecycle, conventions);
   `propitech/adr` for an architecture decision that affects every Propitech
-  repository; Notion for the product and every other durable decision, where a
-  shipped feature is written up and a decision is recorded when made, not
-  remembered (`agentic-workflow:document-notion`);
+  repository; an architecture decision that affects one repository goes in
+  that repository's `docs/adr/`; Notion for the product and every other
+  durable decision, where a shipped feature is written up and a decision is
+  recorded when made, not remembered (`agentic-workflow:document-notion`);
   Claude Design for the design, where canvases win over code, harvesting
   direction only, never an HTML export
   (`agentic-workflow:design-methodology`, `agentic-workflow:tool-interfaces`). A
