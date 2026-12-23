@@ -16,7 +16,9 @@ and overrides this file. Reference a rule by its `{#slug}` anchor
    behaviour change separately (`agentic-workflow:pr-cadence`).
    {#commit-series}
 3. **Add only essential tests, checks, harness, code.** No premature
-   abstractions.
+   abstractions. A plan uses the fewest tickets and pull requests that do
+   the job: no QA ticket, inventory or proof run unless it catches what
+   review and CI would not. {#only-essential}
 4. **No half-finished implementations.** Can't finish: leave the tree green,
    record the gap in the plan.
 5. **Trust the framework, validate the boundary.** No defensive `nil` checks
@@ -204,7 +206,7 @@ The agent **must pause and confirm** before:
   deploys allowed below.
 - Disabling a test, a linter, or a security finding.
 
-Nothing checks the rest of this list; it is the agent's own discipline.
+Nothing checks the rest; it is the agent's discipline.
 
 The agent **must never**, regardless of permission:
 
@@ -254,7 +256,7 @@ The agent **must never**, regardless of permission:
   (`agentic-workflow:start-gate`, `agentic-workflow:board-hygiene`).
 - **Closing a project on the board is not archiving it off the board**, and
   archiving frees the workspace issue cap (`agentic-workflow:board-hygiene`).
-- Update the plan as the work evolves; a stale plan is worse than no plan.
+- Update the plan as the work evolves.
 ## Documentation {#documentation}
 
 Write knowledge down where it will be found, never only in the chat session:
@@ -276,18 +278,17 @@ Write knowledge down where it will be found, never only in the chat session:
   the pull request, and Linear hold the sequence of events; the decision
   homes above hold the *why*.
 - **Documentation ships with the change**, in the pull request that changes
-  the behaviour; a stale document is worse than a missing one, so fix it or
-  delete it. History earns a place in a document only as the justification of
-  a prohibition, never as a changelog or a "we used to do X" note.
+  the behaviour; fix or delete a stale document. History earns a place in a
+  document only as the justification of a prohibition, never as a changelog
+  or a "we used to do X" note.
 - **A fact that changes is corrected wherever it is stated**: the whole
   paragraph, every other document, comment, or test describing it, and any
   pull request body, Linear issue, or Notion page stating it
   ([Durable surfaces](#durable-surfaces)). Search for the enumeration, not the
-  symbol: prose counting callers says "both" or names the ones it knew, so a
-  grep for the one you add finds nothing. {#correction-reach}
+  symbol: prose counting callers says "both" or names the ones it knew.
+  {#correction-reach}
 - **A document names what it describes rather than counting it** (files,
-  commands, flows); a count goes stale with the next change and belongs in the
-  pull request body as evidence.
+  commands, flows); a count belongs in the pull request body as evidence.
 - **Length is not quality; a document instructs rather than explains.** Trim
   the sections you touch on every edit. (`agentic-workflow:plain-english`)
 ## Review-driven changes {#review-driven-changes}
