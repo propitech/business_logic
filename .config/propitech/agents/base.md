@@ -15,7 +15,8 @@ and overrides this file. Reference a rule by its `{#slug}` anchor
    commits built incrementally, each green on its own; refactor and
    behaviour change separately (`agentic-workflow:pr-cadence`).
    {#commit-series}
-3. **No speculative abstractions.** Three similar lines beat a premature DSL.
+3. **Add only essential tests, checks, harness, code.** No premature
+   abstractions.
 4. **No half-finished implementations.** Can't finish: leave the tree green,
    record the gap in the plan.
 5. **Trust the framework, validate the boundary.** No defensive `nil` checks
