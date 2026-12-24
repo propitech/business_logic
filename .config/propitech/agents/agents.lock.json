@@ -1,7 +1,7 @@
 {
-  "baselineVersion": "3.29.0",
+  "baselineVersion": "3.30.0",
   "source": {
-    "ref": "agents-baseline-v3.29.0"
+    "ref": "agents-baseline-v3.30.0"
   },
   "layers": [
     "base",
