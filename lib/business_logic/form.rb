@@ -57,14 +57,15 @@ module BusinessLogic
     end
     private_class_method :contract_constant_name_for
 
-    # Set of attribute names (strings) the bound Contract declares
-    # as top-level required keys. Returns an empty Set when no
-    # Contract resolves, when the Contract cannot be instantiated
-    # via `.new` (constructor takes arguments), or when calling the
-    # Contract raises. Probes by calling `contract.new.call({})`
-    # and reading `errors.to_h.keys` — only `required(...)` keys
-    # produce "is missing" errors against an empty hash, so
-    # `optional(...)` keys are excluded by construction.
+    # Set of top-level key names (strings) that have an error when the
+    # bound Contract is probed with `contract.new.call({})`. A
+    # `required(...)` key has one. A `rule(...)` also runs in the
+    # probe, so an `optional(...)` key whose rule fails when the key is
+    # absent is in the set too. Returns an empty Set when no Contract
+    # resolves, or when building or calling it raises ArgumentError or
+    # NoMethodError (a constructor that takes positional arguments, a
+    # rule that calls a method on an absent value). Any other error,
+    # such as the KeyError of a required `option`, is not rescued.
     #
     # Result is memoised per form class in a thread-safe
     # Concurrent::Map keyed by class. Cache invalidation on contract
@@ -87,12 +88,9 @@ module BusinessLogic
     end
     private_class_method :probe_required_attributes
 
-    # True when the named attribute is required by the bound
-    # Contract, OR — when no Contract resolves — when the form
-    # declares a presence validator on that attribute. The fallback
-    # preserves the default ActiveModel/simple_form behaviour for
-    # forms that opt out of contract-driven inference.
-    # Accepts symbols or strings.
+    # True when the named attribute is in `.required_attributes`, or
+    # when the form declares a presence validator on it, whether or
+    # not a Contract resolves. Accepts symbols or strings.
     def self.attribute_required?(attribute_name)
       required_attributes.include?(attribute_name.to_s) ||
         presence_validated?(attribute_name)
