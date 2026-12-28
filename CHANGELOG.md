@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Where two `.with` calls of a chain name the same dependency, the last one
+  now wins, also across a `.bind_form` between them. Before, the earliest
+  one won. Dependencies named by only one call are all kept, and a `.with`
+  override still wins over the same keyword passed to `.call`.
+
 - **Breaking:** `Form.required_attributes` now reads only the schema of the
   bound Contract, so this change does not belong in a patch release. A field
   counts as required when it is a top-level `required(...)` key that the

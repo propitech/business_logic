@@ -136,6 +136,65 @@ RSpec.describe BusinessLogic::Command::FormBinding do
     end
   end
 
+  describe "a dependency supplied by both .with and .bind_form" do
+    let(:command_class) do
+      Class.new(base) do
+        dependency :form
+        dependency :greeting, default: -> { "hello" }
+        dependency :email, default: -> { "default@example.com" }
+
+        def execute = Success([form, greeting, email])
+      end
+    end
+
+    let(:other_form) { form_class.new(email: "other@example.com") }
+
+    it "runs with the last .with value across .bind_form" do
+      chain = command_class.with(greeting: "first").bind_form(form: form).with(greeting: "second")
+      expect(chain.call.value!).to eq([form, "second", "default@example.com"])
+    end
+
+    it "runs with the last .with form when an earlier .with set it too" do
+      chain = command_class.with(form: form_class.new).bind_form(form: form).with(form: other_form)
+      expect(chain.call.value!.first).to be(other_form)
+    end
+
+    it "runs with the last .with mapped attribute when an earlier .with set it too" do
+      chain = command_class.with(email: "first").bind_form(form: form, email: :email).with(email: "second")
+      expect(chain.call.value!.last).to eq("second")
+    end
+
+    it "keeps the bound form over a .with that follows .bind_form" do
+      chain = command_class.bind_form(form: form).with(form: other_form)
+      expect(chain.call.value!.first).to be(form)
+    end
+
+    it "keeps the bound form over two .with calls that follow .bind_form" do
+      chain = command_class.bind_form(form: form).with(form: form_class.new).with(form: other_form)
+      expect(chain.call.value!.first).to be(form)
+    end
+
+    it "keeps a .with form over a .bind_form that follows it" do
+      chain = command_class.with(form: other_form).bind_form(form: form)
+      expect(chain.call.value!.first).to be(other_form)
+    end
+
+    it "keeps the mapped attribute over a .with that follows .bind_form" do
+      chain = command_class.bind_form(form: form, email: :email).with(email: "override")
+      expect(chain.call.value!.last).to eq("ada@example.com")
+    end
+
+    it "keeps a .with attribute over a .bind_form that follows it" do
+      chain = command_class.with(email: "override").bind_form(form: form, email: :email)
+      expect(chain.call.value!.last).to eq("override")
+    end
+
+    it "keeps a .with value over .call across .bind_form" do
+      chain = command_class.with(greeting: "bound").bind_form(form: form)
+      expect(chain.call(greeting: "passed").value![1]).to eq("bound")
+    end
+  end
+
   describe "lazy form lookup" do
     let(:command_class) do
       Class.new(base) do
