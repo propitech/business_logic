@@ -424,6 +424,12 @@ branch name and tracking work in Linear):
   `../property_management` and `../dance_school`: run their test suites with
   the local gem path-substituted in their `Gemfile`.
 
+## Gates (business_logic additions) {#gates-bl}
+
+One more gate: commit, then run `ruby bin/md-guard`. It fails a Markdown file
+added, or with more lines added than deleted, outside the paths
+`bin/support/md_guard.rb` allows. CI runs it in the three Ruby jobs.
+
 ## References {#references}
 
 - [README.md](README.md) — public API documentation.
