@@ -2,6 +2,26 @@
 
 ## [Unreleased]
 
+- **Breaking:** `Form.required_attributes` now reads only the schema of the
+  bound Contract, so this change does not belong in a patch release. A field
+  counts as required when it is a top-level `required(...)` key that the
+  schema reports missing on an empty hash, or when the form declares a
+  presence validator on it. The Contract is no longer built and its rules no
+  longer run. Required markers can therefore appear or disappear on upgrade.
+  The marker also sets `aria-required` and the HTML5 `required` attribute;
+  server-side validation is unchanged.
+  - An `optional(...)` key that only a `rule(...)` makes mandatory loses its
+    marker. To keep it, pass `required: true` to the input or declare the key
+    with `required(...)` in the Contract.
+  - A Contract whose rule raised on the empty hash, or whose constructor takes
+    arguments, now marks its required keys. For a required key that may be
+    blank, pass `required: false` to the input.
+  - A Contract with no schema used to raise. It now gives an empty set.
+  - An `ArgumentError` or `NoMethodError` from a schema `before` or `after`
+    step was swallowed and now reaches the caller when the form renders. The
+    gem calls the schema with an empty hash, so a step has to tolerate absent
+    keys.
+
 - New cop `Propitech/CommandActorPolicy` flags a class that inherits
   `ApplicationCommand` and calls none of the configured policy macros in its
   body. The macros are the `PolicyMacros` setting, a list of method names;
@@ -159,9 +179,9 @@
   `.attribute_required?`, and instance `#required?` so any form
   builder can read the contract-driven required state. Forms stay
   pure `ActiveModel` objects — no validators are mutated under the
-  hood, and `Form#valid?` is unaffected. Falls back to ActiveModel
-  presence-validator detection when no Contract resolves, so
-  existing forms keep working unchanged.
+  hood, and `Form#valid?` is unaffected. A presence validator on the
+  form marks its attribute required too, whether or not a Contract
+  resolves.
   See README §"Convention-driven architecture".
 - Add an opt-in `simple_form` integration:
   `BusinessLogic::SimpleForm::Required`. Prepending it onto

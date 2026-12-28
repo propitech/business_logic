@@ -12,11 +12,12 @@ module BusinessLogic
     #   SimpleForm::Inputs::Base.prepend(BusinessLogic::SimpleForm::Required)
     #
     # When the form being rendered is a BusinessLogic::Form with a
-    # resolvable Contract, the contract's `required(...)` keys drive
-    # the required marker (and `aria-required`). For every other
-    # builder/object combination — plain models, formtastic, AR
-    # models, forms with no contract — control falls through to
-    # simple_form's stock `calculate_required` via `super`.
+    # resolvable Contract, its top-level `required(...)` keys (see
+    # `BusinessLogic::Form.required_attributes`) and its presence
+    # validators drive the required marker (and `aria-required`). For
+    # every other builder/object combination — plain models,
+    # formtastic, AR models, forms with no contract — control falls
+    # through to simple_form's stock `calculate_required` via `super`.
     #
     # `options[:required]` overrides still win: passing
     # `f.input :foo, required: false` (or `true`) is treated as a

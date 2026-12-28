@@ -105,14 +105,79 @@ RSpec.describe BusinessLogic::Form do
       expect(ContractConventionSpec::Forms::Users::OrphanForm.required_attributes).to be_empty
     end
 
-    it "returns an empty set when the contract's constructor raises ArgumentError" do
-      uninstantiable = Class.new do
-        def self.new(*) = raise ArgumentError, "contract takes arguments"
+    it "returns an empty set when the convention finds a namespace module", :aggregate_failures do
+      stub_const("Contracts::CreateUser", Module.new)
+      stub_const("Forms::CreateUser", Class.new(described_class))
+
+      expect(Forms::CreateUser.contract_class).to eq(Contracts::CreateUser)
+      expect(Forms::CreateUser.required_attributes).to eq(Set[])
+    end
+
+    it "returns an empty set when the contract has no schema" do
+      expect(required_by(Class.new(Dry::Validation::Contract))).to eq(Set[])
+    end
+
+    it "lists the required keys of a contract with a required option" do
+      contract = Class.new(Dry::Validation::Contract) do
+        option :tenant
+        params { required(:email).filled(:string) }
       end
-      form = Class.new(BusinessLogic::Form) do
-        validates_with_contract uninstantiable
+
+      expect(required_by(contract)).to eq(Set["email"])
+    end
+
+    it "lists the required keys of a contract whose constructor takes a positional argument" do
+      contract = Class.new(Dry::Validation::Contract) do
+        param :tenant
+        params { required(:email).filled(:string) }
       end
-      expect(form.required_attributes).to be_empty
+
+      expect(required_by(contract)).to eq(Set["email"])
+    end
+
+    it "lets an error from a schema step reach the caller" do
+      contract = Class.new(Dry::Validation::Contract) do
+        params do
+          required(:name).filled(:string)
+          before(:key_coercer) { |result| result[:name].strip }
+        end
+      end
+
+      expect { required_by(contract) }.to raise_error(NoMethodError, /strip/)
+    end
+
+    context "with a before step that fills a required(...) key in" do
+      let(:contract) do
+        Class.new(Dry::Validation::Contract) do
+          params do
+            required(:email).filled(:string)
+            required(:locale).filled(:string)
+            before(:key_coercer) { |result| {locale: "en"}.merge(result.to_h) }
+          end
+        end
+      end
+
+      it "leaves that key out" do
+        expect(required_by(contract)).to eq(Set["email"])
+      end
+    end
+
+    context "with an inherited contract" do
+      let(:parent) do
+        Class.new(Dry::Validation::Contract) do
+          params { required(:email).filled(:string) }
+        end
+      end
+
+      it "lists the parent's keys and its own for a child with a schema block" do
+        child = Class.new(parent) { params { required(:password).filled(:string) } }
+
+        expect(required_by(child)).to eq(Set["email", "password"])
+      end
+
+      it "returns an empty set for a child with no schema block of its own" do
+        expect(required_by(Class.new(parent))).to eq(Set[])
+      end
     end
 
     it "reports a nested required hash by its top-level key only" do
@@ -137,7 +202,7 @@ RSpec.describe BusinessLogic::Form do
         end
       end
 
-      it "probes it without counting its key" do
+      it "lists the required keys only" do
         expect(required_by(contract)).to eq(Set["name"])
       end
     end
@@ -153,8 +218,8 @@ RSpec.describe BusinessLogic::Form do
         end
       end
 
-      it "probes it by counting that key" do
-        expect(required_by(contract)).to eq(Set["name", "company"])
+      it "leaves out the key only the rule asks for" do
+        expect(required_by(contract)).to eq(Set["name"])
       end
     end
 
@@ -169,8 +234,8 @@ RSpec.describe BusinessLogic::Form do
         end
       end
 
-      it "probes it by giving an empty set, required keys included" do
-        expect(required_by(contract)).to eq(Set[])
+      it "still lists the required keys" do
+        expect(required_by(contract)).to eq(Set["name"])
       end
     end
   end
@@ -217,9 +282,10 @@ RSpec.describe BusinessLogic::Form do
         end
       end
 
-      it "leaves only presence validators to decide", :aggregate_failures do
+      it "counts the required keys and the presence validators", :aggregate_failures do
+        expect(unbuildable.attribute_required?(:email)).to be true
         expect(unbuildable.attribute_required?(:nickname)).to be true
-        expect(unbuildable.attribute_required?(:email)).to be false
+        expect(unbuildable.attribute_required?(:other)).to be false
       end
     end
   end
@@ -281,9 +347,9 @@ RSpec.describe BusinessLogic::Form do
     end
 
     it "introspects the contract only once per form class" do
-      allow(contract).to receive(:new).and_call_original
+      allow(contract).to receive(:schema).and_call_original
       3.times { form.required_attributes }
-      expect(contract).to have_received(:new).once
+      expect(contract).to have_received(:schema).once
     end
   end
 end

@@ -637,9 +637,9 @@ error messages and `aria-invalid` markup show up without any custom
 view logic. With the optional [simple_form
 integration](#simple_form-integration) installed, it also renders
 the **required marker** (and `aria-required="true"`) for every
-attribute the bound Contract declares as `required(...)` — without
-you repeating that on the Form. `optional(...)` keys render as
-optional.
+top-level `required(...)` key of the bound Contract, without you
+repeating that on the Form. `optional(...)` keys render as optional
+unless the Form declares a presence validator on them.
 
 **Turbo note:** Turbo Drive discards HTML responses to non-GET
 requests unless the status is in the 4xx/5xx range. Always render
@@ -672,10 +672,14 @@ Contracts::Users::Profile::BasicInfoContract
 
 Two payoffs:
 
-1. **Less duplication.** The Contract is the only place that knows
-   what is required. Forms stop drifting from it. The
+1. **Less duplication.** A field counts as required when it is a
+   top-level `required(...)` key that the Contract's schema reports
+   missing on an empty hash, or when the Form declares a presence
+   validator on it. Nothing else counts, a `rule(...)` included. The
+   schema is called with that empty hash, so its `before` and `after`
+   steps have to tolerate absent keys. The
    [simple_form integration](#simple_form-integration) reads the
-   inferred required state for every input automatically.
+   required state for every input automatically.
 2. **Predictable navigation for humans _and_ AI agents.** Given any
    Form, both can locate the Contract by name. No registry to
    grep, no DSL to memorise.
@@ -758,7 +762,8 @@ Behaviour:
 
 - Object **is** a `BusinessLogic::Form` **and** a Contract resolves
   (via convention or `validates_with_contract`) → required state
-  comes from the Contract's `required(...)` keys.
+  comes from the Contract's top-level `required(...)` keys and the
+  Form's presence validators.
 - `f.input :foo, required: true | false` is always honoured —
   presentation override wins.
 - Object is anything else (plain models, AR, formtastic-style
