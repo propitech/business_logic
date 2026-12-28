@@ -33,6 +33,38 @@ RSpec.describe BusinessLogic::Command::DependencyInjection do
       expect(result).to succeed_command.with_value("ahoy, Ada")
     end
 
+    context "when .with is chained twice" do
+      let(:command_class) do
+        Class.new(base) do
+          dependency :greeting, default: -> { "hello" }
+          dependency :other, default: -> { "unset" }
+
+          def execute = Success([greeting, other])
+        end
+      end
+
+      it "runs with the last value of a dependency named twice" do
+        result = command_class.with(greeting: "first").with(greeting: "second").call
+        expect(result).to succeed_command.with_value(%w[second unset])
+      end
+
+      it "keeps a dependency that only the earlier .with named" do
+        result = command_class.with(greeting: "first", other: "kept").with(greeting: "second").call
+        expect(result).to succeed_command.with_value(%w[second kept])
+      end
+
+      it "wins with the last value over the same dependency passed to .call" do
+        result = command_class.with(greeting: "first").with(greeting: "second").call(greeting: "passed")
+        expect(result).to succeed_command.with_value(%w[second unset])
+      end
+
+      it "leaves the earlier proxy's overrides as they were" do
+        first = command_class.with(greeting: "first")
+        first.with(greeting: "second")
+        expect(first.call).to succeed_command.with_value(%w[first unset])
+      end
+    end
+
     it "does not leak overrides across calls" do
       proxy = command_class.with(greeting: "ahoy")
       proxy.call("Ada")

@@ -100,6 +100,12 @@ Creates:
 - `app/business_logic/commands/create_user.rb`
 - `spec/business_logic/commands/create_user_spec.rb`
 
+The generated command starts with `option :actor`, which declares who
+runs the command, so a caller passes `actor:`. An application may
+replace it with another policy macro that it defines itself; see
+[`Propitech/CommandActorPolicy`](#rubocop-cops). The `CreateUser`
+example below leaves the option out.
+
 A Command's `#call` returns a `Dry::Monads::Result`. Collaborators
 and input live on the instance, set in `#initialize` via
 `Dry::Initializer`. Two DSLs are always available:
@@ -202,6 +208,12 @@ Commands::CreateUser.with(user: other_user)
 The `.with(...)` guard prevents accidental input clobbering when
 input data is declared via `option` rather than `param`.
 
+Where two `.with` calls of a chain name the same dependency, the last
+one wins; a dependency named by only one of the calls keeps its value.
+A `.with` override also wins over the same keyword passed to `.call`.
+What `.bind_form` supplies follows its own order, described under
+[Binding a Form to a Command](#binding-a-form-to-a-command).
+
 #### Binding a Form to a Command
 
 When a controller already has a `BusinessLogic::Form` holding
@@ -266,7 +278,10 @@ The proxy:
 4. On `Failure` whose value is anything other than a Hash, the
    form is left untouched and the result is returned as-is.
 
-Composes with `.with` in either order:
+Composes with `.with` in either order. The two orders differ only for
+what `.bind_form` supplies, `form:` and the mapped options: a `.with`
+before `.bind_form` wins over it, and a `.with` after it does not,
+unless a `.with` before the `.bind_form` already set that name.
 
 ```ruby
 Commands::UpdateUser

@@ -33,6 +33,10 @@ module BusinessLogic
 
       private
 
+      def rebuilt(callable, _later_overrides)
+        FormBindingProxy.new(callable, form: @form, attribute_mappings: @attribute_mappings, root_class: @root_class)
+      end
+
       def invoke(*params, **keyword_params)
         @callable.call(*params, **keyword_params, **resolved_attributes, form: @form)
       end
