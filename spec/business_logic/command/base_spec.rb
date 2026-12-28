@@ -38,6 +38,12 @@ RSpec.describe BusinessLogic::Command::Base do
       command.call
       expect { command.call }.to raise_error(described_class::AlreadyCalled, /already called/)
     end
+
+    it "refuses a second call after a run that raised", :aggregate_failures do
+      command = Class.new(described_class) { def execute = raise(IOError, "boom") }.new
+      expect { command.call }.to raise_error(IOError)
+      expect { command.call }.to raise_error(described_class::AlreadyCalled)
+    end
   end
 
   describe "option for input data" do

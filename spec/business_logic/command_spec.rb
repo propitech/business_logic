@@ -44,6 +44,16 @@ RSpec.describe BusinessLogic::Command do
     end
   end
 
+  describe "#call" do
+    let(:command_class) do
+      Class.new(described_class) { def execute = Success(:ok) }
+    end
+
+    it "takes no arguments" do
+      expect { command_class.new.call(:extra) }.to raise_error(ArgumentError)
+    end
+  end
+
   describe "Do notation (yield)" do
     let(:failing_class) do
       Class.new(described_class) do
@@ -53,9 +63,21 @@ RSpec.describe BusinessLogic::Command do
         end
       end
     end
+    let(:succeeding_class) do
+      Class.new(described_class) do
+        def execute
+          value = yield Success(20)
+          Success(value + 1)
+        end
+      end
+    end
 
     it "short-circuits on Failure" do
-      expect(failing_class.new.call).to fail_command
+      expect(failing_class.new.call).to fail_command.with_error(:nope)
+    end
+
+    it "hands back the value inside a Success" do
+      expect(succeeding_class.new.call).to succeed_command.with_value(21)
     end
   end
 
@@ -78,6 +100,43 @@ RSpec.describe BusinessLogic::Command do
 
     it "operation can step on a command result" do
       expect(operation_class.new.call(3).value!).to eq(7)
+    end
+
+    context "when a command yields an operation's result" do
+      let(:calling_command) do
+        Class.new(described_class) do
+          param :operation
+          param :value
+
+          def execute
+            doubled = yield operation.call(value)
+            Success(doubled + 1)
+          end
+        end
+      end
+
+      it "uses the value of the operation's Success" do
+        operation = Class.new(Dry::Operation) { def call(value) = step(Success(value * 2)) }.new
+        expect(calling_command.call(operation, 3)).to succeed_command.with_value(7)
+      end
+
+      it "stops on the operation's Failure" do
+        operation = Class.new(Dry::Operation) { def call(_value) = step(Failure(:from_operation)) }.new
+        expect(calling_command.call(operation, 3)).to fail_command.with_error(:from_operation)
+      end
+    end
+
+    context "when an operation steps on a failing command" do
+      let(:command_class) do
+        Class.new(described_class) do
+          param :value
+          def execute = Failure(:from_command)
+        end
+      end
+
+      it "stops the operation with the command's Failure" do
+        expect(operation_class.new.call(3)).to fail_operation.with_error(:from_command)
+      end
     end
   end
 

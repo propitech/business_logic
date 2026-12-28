@@ -28,6 +28,11 @@ RSpec.describe BusinessLogic::Command::DependencyInjection do
       expect(result).to succeed_command.with_value("ahoy, Ada")
     end
 
+    it "wins over the same dependency passed to .call" do
+      result = command_class.with(greeting: "ahoy").call("Ada", greeting: "hi")
+      expect(result).to succeed_command.with_value("ahoy, Ada")
+    end
+
     it "does not leak overrides across calls" do
       proxy = command_class.with(greeting: "ahoy")
       proxy.call("Ada")
