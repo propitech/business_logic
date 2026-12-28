@@ -169,6 +169,11 @@ RSpec.describe BusinessLogic::Command::FormBinding do
       expect(chain.call.value!.first).to be(form)
     end
 
+    it "keeps the bound form over two .with calls that follow .bind_form" do
+      chain = command_class.bind_form(form: form).with(form: form_class.new).with(form: other_form)
+      expect(chain.call.value!.first).to be(form)
+    end
+
     it "keeps a .with form over a .bind_form that follows it" do
       chain = command_class.with(form: other_form).bind_form(form: form)
       expect(chain.call.value!.first).to be(other_form)
