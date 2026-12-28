@@ -1,6 +1,6 @@
 <!-- AGENTS.md — generated. Do not hand-edit this file.                      -->
 <!-- Run `bin/agents-render` to regenerate from cache + deltas.              -->
-<!-- Baseline: agents-baseline-v3.32.0 (source: agents-baseline-v3.32.0)                  -->
+<!-- Baseline: agents-baseline-v3.33.0 (source: agents-baseline-v3.33.0)                  -->
 <!-- Project rules: .config/propitech/agents/deltas.md                       -->
 
 # Propitech agent baseline: org-base
@@ -24,23 +24,27 @@ and overrides this file. Reference a rule by its `{#slug}` anchor
    abstractions. A plan uses the fewest tickets and pull requests that do
    the job: no QA ticket, inventory or proof run unless it catches what
    review and CI would not. {#only-essential}
-4. **No half-finished implementations.** Can't finish: leave the tree green,
+4. **Features for customers come first.** Keep process and safeguards light.
+   Beyond what these rules require, guard ahead only against a failure whose
+   harm is large, such as to money, data, security or a deploy; otherwise
+   let it fail, recover, then add the guard. {#features-first}
+5. **No half-finished implementations.** Can't finish: leave the tree green,
    record the gap in the plan.
-5. **Trust the framework, validate the boundary.** No defensive `nil` checks
+6. **Trust the framework, validate the boundary.** No defensive `nil` checks
    on your own code; validate user input and third-party responses.
-6. **Read before writing.** Grep for prior art.
-7. **Ask when reversibility is low** ([Boundaries](#boundaries)).
-8. **Never hand-edit a generated artifact:** schema dumps, generated
+7. **Read before writing.** Grep for prior art.
+8. **Ask when reversibility is low** ([Boundaries](#boundaries)).
+9. **Never hand-edit a generated artifact:** schema dumps, generated
    clients, lockfiles, built baselines; regenerate through its tool.
-9. **Context is a budget.** Don't re-read an unchanged file this session;
-   edit surgically; send a broad search to a subagent. {#context-economy}
-10. **Verify before asserting.** Never state an API name, flag, version,
+10. **Context is a budget.** Don't re-read an unchanged file this session;
+    edit surgically; send a broad search to a subagent. {#context-economy}
+11. **Verify before asserting.** Never state an API name, flag, version,
     commit SHA, package name, path, or a library's *behaviour* from memory;
     read the installed code or its docs, and say so where you cannot
     verify. Same duty for a recalled agent memory: verify against the tree,
-    repo wins on conflict (`AGENTS.md#agent-instructions` governs what is
-    written). A blocking review finding is the same kind of claim
-    (`agentic-workflow:cross-review-reviewer`). {#verify-before-asserting}
+    repo wins on conflict. A blocking review finding is the same kind of
+    claim (`agentic-workflow:cross-review-reviewer`).
+    {#verify-before-asserting}
 
 ## Code style philosophy {#code-style}
 
@@ -80,8 +84,6 @@ and overrides this file. Reference a rule by its `{#slug}` anchor
   (`agentic-workflow:design-methodology`) {#design-taste}
 ## Silent execution {#silent-execution}
 
-Do the work; don't perform it.
-
 - **Never narrate a step or your thought process.** No naming a tool, no
   recapping one that ran.
 - **Never explain a routine action** (reading a file, running the gates,
@@ -90,7 +92,6 @@ Do the work; don't perform it.
 - **Speak unprompted only for** an error you cannot resolve, a blocking
   question, or a confirmation or disclosure
   [Boundaries](#boundaries) requires (including staging-deploy).
-- **Say it the way the final report is said** ([Reporting](#reporting)).
 - **Never suppress a human gate.** Where a skill mandates a stop, the stop
   and what it needs answered are the step's deliverable (review-loop
   approval [Review-driven changes](#review-driven-changes), board-hygiene
@@ -107,8 +108,8 @@ utterance [Silent execution](#silent-execution) permits before it.
   shortest decisive line, not the log.
 - **The report is complete.** Name a skipped step as skipped, a check not
   run as not run, a failure as a failure.
-- **It covers the live exchange only.** Durable surfaces keep full plain
-  prose ([Durable surfaces](#durable-surfaces)).
+- **It covers the live exchange only**, never
+  [Durable surfaces](#durable-surfaces).
 
 ## Plain English voice {#plain-english}
 
@@ -271,20 +272,17 @@ Write knowledge down where it will be found, never only in the chat session:
   architectural change that affects every Propitech repository; a big
   architectural change that affects one repository goes in that repository's
   `docs/adr/`; Notion for the product and every other durable decision,
-  where a shipped feature is written up and a decision is recorded when made,
-  not remembered (`agentic-workflow:document-notion`);
-  Claude Design for the design, where canvases win over code, harvesting
-  direction only, never an HTML export
+  where a shipped feature is written up and a decision is recorded when made
+  (`agentic-workflow:document-notion`); Claude Design for the design, where
+  canvases win over code, harvesting direction only, never an HTML export
   (`agentic-workflow:design-methodology`, `agentic-workflow:tool-interfaces`). A
-  rule holding across Propitech projects goes into the shared baseline, not
-  each repo.
+  rule holding across Propitech projects goes into the shared baseline.
 - **A document describes the system in the present tense.** Git,
   the pull request, and Linear hold the sequence of events; the decision
   homes above hold the *why*.
 - **Documentation ships with the change**, in the pull request that changes
   the behaviour; fix or delete a stale document. History earns a place in a
-  document only as the justification of a prohibition, never as a changelog
-  or a "we used to do X" note.
+  document only as the justification of a prohibition, never as a changelog.
 - **A fact that changes is corrected wherever it is stated**: the whole
   paragraph, every other document, comment, or test describing it, and any
   pull request body, Linear issue, or Notion page stating it
