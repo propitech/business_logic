@@ -1,0 +1,16 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Markdown guard; see bin/support/md_guard.rb. With no option it compares HEAD with origin/main from
+# their merge base. `--base <revision>` names the revision instead; an empty one skips the guard.
+
+require "optparse"
+require_relative "support/md_guard"
+
+base = "origin/main"
+OptionParser.new do |parser|
+  parser.banner = "usage: bin/md-guard [--base <revision>]"
+  parser.on("--base REVISION") { |revision| base = revision }
+end.parse!
+
+exit MdGuard.new(root: File.expand_path("..", __dir__), out: $stdout, err: $stderr).verify(base:)
