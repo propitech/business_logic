@@ -8,6 +8,16 @@ controllers** and **in one canonical place**: `app/business_logic/`.
 [![CodeQL](https://github.com/propitech/business_logic/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/propitech/business_logic/actions/workflows/github-code-scanning/codeql)
 [![Maintainability](https://qlty.sh/gh/propitech/projects/business_logic/maintainability.svg)](https://qlty.sh/gh/propitech/projects/business_logic)
 
+## Index
+
+| Task                        | Where                           |
+| --------------------------- | ------------------------------- |
+| Install the gem             | [Installation](#installation)   |
+| Use the generators          | [Usage](#usage)                 |
+| Follow the repository rules | [AGENTS.md](AGENTS.md)          |
+| Read a past decision        | [docs/adr/](docs/adr/README.md) |
+| See what changed            | [CHANGELOG.md](CHANGELOG.md)    |
+
 ## What you get
 
 Three app-side base classes generated into your project so you can
