@@ -57,15 +57,15 @@ module BusinessLogic
     end
     private_class_method :contract_constant_name_for
 
-    # Set of top-level key names (strings) that have an error when the
-    # bound Contract is probed with `contract.new.call({})`. A
-    # `required(...)` key has one. A `rule(...)` also runs in the
-    # probe, so an `optional(...)` key whose rule fails when the key is
-    # absent is in the set too. Returns an empty Set when no Contract
-    # resolves, or when building or calling it raises ArgumentError or
-    # NoMethodError (a constructor that takes positional arguments, a
-    # rule that calls a method on an absent value). Any other error,
-    # such as the KeyError of a required `option`, is not rescued.
+    # Set of the top-level `required(...)` keys (strings) that the bound
+    # Contract's schema reports missing on an empty hash. The Contract
+    # is not built and no `rule(...)` runs. A nested schema counts by
+    # its top-level key, and a key that a schema step fills in is not
+    # reported. A schema step has to tolerate absent keys: what it
+    # raises reaches the caller. Returns an empty Set when no Contract
+    # resolves, when the bound object has no `schema` reader, or when
+    # the Contract has no schema, as a child Contract with no schema
+    # block of its own has none.
     #
     # Result is memoised per form class in a thread-safe
     # Concurrent::Map keyed by class. Cache invalidation on contract
@@ -82,9 +82,10 @@ module BusinessLogic
     end
 
     def self.probe_required_attributes(contract)
-      contract.new.call({}).errors.to_h.keys.to_set(&:to_s)
-    rescue ArgumentError, NoMethodError
-      Set.new
+      schema = contract.try(:schema)
+      return Set.new unless schema
+
+      schema.call({}).errors.to_h.keys.to_set(&:to_s)
     end
     private_class_method :probe_required_attributes
 
