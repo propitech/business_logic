@@ -8,11 +8,6 @@ require "business_logic/form"
 # Source of truth is the dry-validation Contract bound to a Form by
 # convention (Forms::Foo::BarForm -> Contracts::Foo::BarContract) or
 # by explicit `validates_with_contract` declaration.
-#
-# All examples are skipped until the matching implementation step
-# (see docs/agents-plans/0001-required-field-inference.md §Sequencing).
-# Once each step lands, real assertions replace the `skip` calls;
-# the disable below is removed by step 7 at the latest.
 module ContractConventionSpec
   module Contracts
     module Users
@@ -59,9 +54,43 @@ RSpec.describe BusinessLogic::Form do
       expect(ContractConventionSpec::Forms::Users::ExplicitForm.contract_class)
         .to eq(ContractConventionSpec::Contracts::Users::BasicInfoContract)
     end
+
+    it "prefers the explicit binding over a Contract the convention would find" do
+      stub_const("Contracts::CreateUser", Class.new(Dry::Validation::Contract))
+      stub_const("Forms::CreateUser", Class.new(described_class))
+      explicit = ContractConventionSpec::Contracts::Users::BasicInfoContract
+      Forms::CreateUser.validates_with_contract(explicit)
+
+      expect(Forms::CreateUser.contract_class).to eq(explicit)
+    end
+
+    it "gives a subclass its parent's explicit binding, not the Contract its own name would find" do
+      stub_const("Contracts::CreateUser", Class.new(Dry::Validation::Contract))
+      stub_const("Forms::CreateUser", Class.new(ContractConventionSpec::Forms::Users::ExplicitForm))
+
+      expect(Forms::CreateUser.contract_class).to eq(ContractConventionSpec::Contracts::Users::BasicInfoContract)
+    end
+
+    it "resolves a top-level Forms:: name that has no Form suffix" do
+      stub_const("Contracts::CreateUser", Class.new(Dry::Validation::Contract))
+      stub_const("Forms::CreateUser", Class.new(described_class))
+
+      expect(Forms::CreateUser.contract_class).to eq(Contracts::CreateUser)
+    end
+
+    it "returns nil outside a Forms namespace, even beside a Contract named after the form" do
+      stub_const("Outside::ProfileContract", Class.new(Dry::Validation::Contract))
+      stub_const("Outside::ProfileForm", Class.new(described_class))
+
+      expect(Outside::ProfileForm.contract_class).to be_nil
+    end
   end
 
   describe ".required_attributes" do
+    def required_by(contract)
+      Class.new(BusinessLogic::Form) { validates_with_contract contract }.required_attributes
+    end
+
     it "lists every top-level required(...) key from the bound contract" do
       expect(ContractConventionSpec::Forms::Users::BasicInfoForm.required_attributes)
         .to include("first_name")
@@ -76,7 +105,7 @@ RSpec.describe BusinessLogic::Form do
       expect(ContractConventionSpec::Forms::Users::OrphanForm.required_attributes).to be_empty
     end
 
-    it "returns an empty set when probing the contract raises ArgumentError or NoMethodError" do
+    it "returns an empty set when the contract's constructor raises ArgumentError" do
       uninstantiable = Class.new do
         def self.new(*) = raise ArgumentError, "contract takes arguments"
       end
@@ -84,6 +113,65 @@ RSpec.describe BusinessLogic::Form do
         validates_with_contract uninstantiable
       end
       expect(form.required_attributes).to be_empty
+    end
+
+    it "reports a nested required hash by its top-level key only" do
+      contract = Class.new(Dry::Validation::Contract) do
+        params do
+          required(:address).hash { required(:line1).filled(:string) }
+        end
+      end
+
+      expect(required_by(contract)).to eq(Set["address"])
+    end
+
+    context "with a rule(...) that passes on an empty hash" do
+      let(:contract) do
+        Class.new(Dry::Validation::Contract) do
+          params do
+            required(:name).filled(:string)
+            optional(:kind).filled(:string)
+            optional(:company).filled(:string)
+          end
+          rule(:company) { key.failure("is missing") if values[:kind] == "business" && !key? }
+        end
+      end
+
+      it "probes it without counting its key" do
+        expect(required_by(contract)).to eq(Set["name"])
+      end
+    end
+
+    context "with a rule(...) that fails on an absent optional key" do
+      let(:contract) do
+        Class.new(Dry::Validation::Contract) do
+          params do
+            required(:name).filled(:string)
+            optional(:company).filled(:string)
+          end
+          rule(:company) { key.failure("is missing") unless key? }
+        end
+      end
+
+      it "probes it by counting that key" do
+        expect(required_by(contract)).to eq(Set["name", "company"])
+      end
+    end
+
+    context "with a rule(...) that raises NoMethodError on an absent value" do
+      let(:contract) do
+        Class.new(Dry::Validation::Contract) do
+          params do
+            required(:name).filled(:string)
+            optional(:age).filled(:integer)
+          end
+          rule(:age) { key.failure("is too low") if value < 18 }
+        end
+      end
+
+      it "probes it by giving an empty set, required keys included" do
+        expect(required_by(contract)).to eq(Set[])
+      end
     end
   end
 
@@ -96,6 +184,54 @@ RSpec.describe BusinessLogic::Form do
 
     it "returns false for optional keys" do
       expect(form.attribute_required?(:nickname)).to be false
+    end
+
+    it "accepts attribute names as strings", :aggregate_failures do
+      expect(form.attribute_required?("first_name")).to be true
+      expect(form.attribute_required?("nickname")).to be false
+    end
+
+    it "counts a presence validator on a key the bound contract marks optional" do
+      validated = Class.new(BusinessLogic::Form) do
+        validates_with_contract ContractConventionSpec::Contracts::Users::BasicInfoContract
+        attribute :nickname, :string
+        validates :nickname, presence: true
+      end
+
+      expect(validated.attribute_required?(:nickname)).to be true
+    end
+
+    context "with a contract that cannot be built" do
+      let(:contract) do
+        Class.new(Dry::Validation::Contract) do
+          param :tenant
+          params { required(:email).filled(:string) }
+        end
+      end
+      let(:unbuildable) do
+        bound = contract
+        Class.new(described_class) do
+          validates_with_contract bound
+          attribute :nickname, :string
+          validates :nickname, presence: true
+        end
+      end
+
+      it "leaves only presence validators to decide", :aggregate_failures do
+        expect(unbuildable.attribute_required?(:nickname)).to be true
+        expect(unbuildable.attribute_required?(:email)).to be false
+      end
+    end
+  end
+
+  describe "#valid?" do
+    let(:form_class) { ContractConventionSpec::Forms::Users::BasicInfoForm }
+
+    it "accepts an empty contract-backed form, which gets no validators", :aggregate_failures do
+      form_class.required_attributes
+
+      expect(form_class.new.valid?).to be true
+      expect(form_class.validators_on(:first_name)).to be_empty
     end
   end
 
