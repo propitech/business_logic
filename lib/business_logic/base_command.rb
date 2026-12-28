@@ -3,6 +3,7 @@
 require "dry-initializer"
 require "dry/monads"
 require "dry/monads/do"
+require_relative "abstract_method_error"
 
 module BusinessLogic
   # Bare {Command} base class — `param`, `option`, single-shot
@@ -156,7 +157,7 @@ module BusinessLogic
     # @abstract
     # @return [Dry::Monads::Result]
     def execute
-      raise NotImplementedError, "#{self.class} must implement #execute"
+      raise AbstractMethodError, "#{self.class} must implement #execute"
     end
   end
 end

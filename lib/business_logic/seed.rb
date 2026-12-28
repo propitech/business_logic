@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "abstract_method_error"
+
 module BusinessLogic
   # Base class for a dependency-ordered, idempotent seed registry shared across
   # Propitech apps. Each seed is a subclass implementing #call; the registry
@@ -148,7 +150,7 @@ module BusinessLogic
 
       # The registered seeds that actually implement #call — the concrete ones.
       # Excludes abstract bases (a host-app alias, this class) that only inherit
-      # the NotImplementedError #call, so run_all runs real seeds only.
+      # the abstract #call, so run_all runs real seeds only.
       def concrete_seeds
         registry.reject { |seed_class| seed_class.instance_method(:call).owner == Seed }
       end
@@ -164,7 +166,7 @@ module BusinessLogic
 
     attr_reader :container
 
-    def call = raise(NotImplementedError, "#{self.class.name} must implement #call")
+    def call = raise(AbstractMethodError, "#{self.class.name} must implement #call")
 
     def say(message) = container.output.puts(message)
   end

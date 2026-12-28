@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+- `BaseCommand#execute` and `Seed#call` now raise
+  `BusinessLogic::AbstractMethodError` where a subclass does not implement
+  them, with the same messages as before. `rescue NotImplementedError` and
+  `rescue ScriptError` no longer catch the error. `rescue StandardError`,
+  `rescue NameError` and `rescue NoMethodError` now do, and
+  `rescue_from(StandardError)` on a command with no `#execute` turns it into
+  a `Failure`.
+
 - Where two `.with` calls of a chain name the same dependency, the last one
   now wins, also across a `.bind_form` between them. Before, the earliest
   one won. Dependencies named by only one call are all kept, and a `.with`

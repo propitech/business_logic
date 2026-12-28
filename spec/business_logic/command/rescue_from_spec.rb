@@ -155,6 +155,13 @@ RSpec.describe BusinessLogic::Command::RescueFrom do
       command.call
       expect { command.call }.to raise_error(BusinessLogic::Command::AlreadyCalled)
     end
+
+    it "maps a missing #execute to a Failure under a broad handler" do
+      command_class = Class.new(base) do
+        rescue_from StandardError, with: :handled
+      end
+      expect(command_class.call).to fail_command.with_error(:handled)
+    end
   end
 
   describe "opt-in" do
