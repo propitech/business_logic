@@ -120,9 +120,9 @@ RSpec.describe BusinessLogic::Seed do
   end
 
   describe "#call" do
-    it "raises NotImplementedError on the abstract base" do
+    it "raises AbstractMethodError on the abstract base" do
       expect { described_class.new(BusinessLogic::Seed::Container.new).call }
-        .to raise_error(NotImplementedError)
+        .to raise_error(BusinessLogic::AbstractMethodError, /must implement #call/)
     end
   end
 

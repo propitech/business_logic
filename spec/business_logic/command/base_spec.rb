@@ -13,7 +13,7 @@ RSpec.describe BusinessLogic::Command::Base do
 
   describe "#execute" do
     it "is abstract on the base class" do
-      expect { described_class.new.call }.to raise_error(NotImplementedError, /must implement #execute/)
+      expect { described_class.new.call }.to raise_error(BusinessLogic::AbstractMethodError, /must implement #execute/)
     end
   end
 
