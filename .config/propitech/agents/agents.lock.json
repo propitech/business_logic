@@ -1,14 +1,14 @@
 {
-  "baselineVersion": "4.0.0",
+  "baselineVersion": "4.1.0",
   "source": {
-    "ref": "agents-baseline-v4.0.0"
+    "ref": "agents-baseline-v4.1.0"
   },
   "layers": [
     "base",
     "ruby-gem"
   ],
   "layerHashes": {
-    "base": "749e0e02610efa8231268806547d883be72f9740baf168885072dc936380c3ef",
+    "base": "7d25604c3528c1ea3972c1013508afffc4d1a90ef41c48eb86b2a00468e2d457",
     "ruby-gem": "13b3b34e414ba5f49a3cf58ec9b8be998c17202f5c630f5cbe00892bcbf2c81d"
   },
   "skills": {

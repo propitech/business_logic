@@ -1,6 +1,6 @@
 <!-- AGENTS.md — generated. Do not hand-edit this file.                      -->
 <!-- Run `bin/agents-render` to regenerate from cache + deltas.              -->
-<!-- Baseline: agents-baseline-v4.0.0 (source: agents-baseline-v4.0.0)                  -->
+<!-- Baseline: agents-baseline-v4.1.0 (source: agents-baseline-v4.1.0)                  -->
 <!-- Project rules: .config/propitech/agents/deltas.md                       -->
 
 # Propitech agent baseline: org-base
@@ -113,24 +113,22 @@ utterance [Silent execution](#silent-execution) permits before it.
 
 ## Plain English voice {#plain-english}
 
-Everything written for a person to read (a document, a pull request body, a
-Linear issue, a Notion page, a commit message, a code comment) is written in
-the voice of a competent human writer, not the default assistant register:
-structure follows the facts, sentence length varies, specifics replace
-generality. Never an em dash as prose, the antithesis template ("not just X,
-but Y"), a stacked hedge ("may potentially"), or register vocabulary
-("delve", "leverage" as a verb, "seamless"); a construction absent from this
-list doing the same work is prohibited exactly as much. This governs voice;
-[Durable surfaces](#durable-surfaces) governs register. A planning or product
-document opens with a short **In plain terms** section for an adult reader who
-is not a specialist.
-(`agentic-workflow:plain-english`)
+Write everything a person will read (a chat reply, a document, a pull request
+body, a Linear issue, a Notion page, a commit message, a code comment) the way
+you'd say it to a colleague. Start with the answer, use everyday words and whole
+sentences, and give exact names and numbers. Don't use an em dash, "not just X,
+but Y", a piled-up hedge ("may potentially"), words like "delve", "leverage" or
+"seamless", or a name you made up while working. Anything else that does the
+same job is out too. A planning or product document opens with a short **In
+plain terms** section for an adult reader who isn't a specialist. Load
+`agentic-workflow:plain-english` before your first reply to a person.
 
 ## Durable surfaces {#durable-surfaces}
 
-Durable surfaces are written in plain prose (commits, pull request titles and
-bodies, code comments, Linear issues, Notion pages), whatever compressed
-style the chat uses. (`agentic-workflow:plain-english`)
+Durable surfaces are the ones that last: commits, pull request titles and
+bodies, code comments, Linear issues and Notion pages. Write them in plain
+prose, even when someone asks for another tone in chat.
+(`agentic-workflow:plain-english`)
 
 ## Testing {#testing}
 
