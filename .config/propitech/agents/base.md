@@ -161,7 +161,8 @@ Stack-specific testing rules live in your stack baseline (e.g.
 - **Worktrees and the run lifecycle**: drive both through `bin/worktree` and
   `mise run start|stop|reset` ([#verify-before-asserting]). Each checkout has
   its own port and database namespace; read them from the tooling, never
-  infer them (`rails-stack:worktree`). {#worktrees}
+  infer them (`rails-stack:worktree`). Never set work aside with `git stash`:
+  worktrees share one stack. Commit it. {#worktrees}
 - **Worktree and main pre-flight**: at pickup verify the branch is fresh off
   `origin/main`, and which database the shell targets, before running
   `rails` or `rspec` (`rails-stack:worktree`). {#worktree-preflight}
