@@ -1,7 +1,7 @@
 {
-  "baselineVersion": "4.3.0",
+  "baselineVersion": "4.4.0",
   "source": {
-    "ref": "agents-baseline-v4.3.0"
+    "ref": "agents-baseline-v4.4.0"
   },
   "layers": [
     "base",
@@ -37,7 +37,8 @@
       "start-gate",
       "ticket-authoring",
       "ticket-to-pr",
-      "tool-interfaces"
+      "tool-interfaces",
+      "tower-landing"
     ],
     "rails-conventions": [
       "component",
