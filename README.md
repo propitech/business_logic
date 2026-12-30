@@ -246,8 +246,11 @@ These helpers are for use inside `execute`:
   it rolls the block back, but the command goes on with the next line, even if
   the failure came from `yield_model` or `yield_result`. When more code follows,
   write `yield transaction { ... }`, which stops the command too.
-- `new_transaction { ... }` does the same in a savepoint, so a failure inside it
-  doesn't undo the transaction around it. With `yield` in front, it does.
+- `new_transaction { ... }` does the same, and is the one to use inside another
+  transaction, for example in a command that another command calls. There, a
+  failure undoes only its own block. A plain `transaction` would keep what the
+  block saved, unless the outer transaction fails too. With `yield` in front, a
+  failure also undoes a transaction around it in the same command.
 
 Write your own `validate` if the contract needs something other than `attrs`. It
 has to return a `Success` or a `Failure`.
