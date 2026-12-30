@@ -256,37 +256,40 @@ The agent **must never**, regardless of permission:
 - Update the plan as the work evolves.
 ## Documentation {#documentation}
 
-Write knowledge down where it will be found, never only in the chat session:
+Write knowledge down where it will be found, never only in chat:
 
 - **Each kind of knowledge has one source of truth**: the repository,
-  reachable from its README, for how to build the thing (stack, layering,
-  gates, run lifecycle, conventions). An ADR records one big architectural
-  change, never a small, contained decision or a list of them; those go in
-  the pull request, Linear or Notion. Use `propitech/adr` for a big
-  architectural change that affects every Propitech repository; a big
-  architectural change that affects one repository goes in that repository's
-  `docs/adr/`; Notion for the product and every other durable decision,
-  where a shipped feature is written up and a decision is recorded when made
-  (`agentic-workflow:document-notion`); Claude Design for the design, where
-  canvases win over code, harvesting direction only, never an HTML export
-  (`agentic-workflow:design-methodology`, `agentic-workflow:tool-interfaces`). A
-  rule holding across Propitech projects goes into the shared baseline.
-- **A document describes the system in the present tense.** Git,
-  the pull request, and Linear hold the sequence of events; the decision
-  homes above hold the *why*.
-- **Documentation ships with the change**, in the pull request that changes
-  the behaviour; fix or delete a stale document. History earns a place in a
-  document only as the justification of a prohibition, never as a changelog.
-- **A fact that changes is corrected wherever it is stated**: the whole
-  paragraph, every other document, comment, or test describing it, and any
-  pull request body, Linear issue, or Notion page stating it
-  ([Durable surfaces](#durable-surfaces)). Search for the enumeration, not the
-  symbol: prose counting callers says "both" or names the ones it knew.
+  reachable from its README, for how to build it (stack, layering, gates, run
+  lifecycle, conventions); `propitech/adr` for a big architectural change that
+  affects every Propitech repository; a big architectural change that affects
+  one repository goes in that repository's `docs/adr/`. An ADR records one such
+  change. Other decisions go in the pull request or Linear; durable ones and the
+  product in Notion, written up when made or shipped
+  (`agentic-workflow:document-notion`). Claude Design holds the design:
+  canvases win over code; harvest direction only, never an HTML export
+  (`agentic-workflow:tool-interfaces`). A rule for every project goes in the
+  shared baseline.
+- **A document describes the system in the present tense.** Git, the pull
+  request and Linear hold its history: repeat it only to justify a prohibition.
+  The decision homes hold the *why*.
+- **Documentation ships in the change's pull request**; fix or delete a stale
+  document.
+- **Correct a changed fact everywhere**: the whole paragraph, any document,
+  comment, test, pull request body, Linear issue or Notion page. Search for the
+  enumeration, not the symbol: prose says "both" or names the callers it knew.
   {#correction-reach}
-- **A document names what it describes rather than counting it** (files,
-  commands, flows); a count belongs in the pull request body as evidence.
-- **Length is not quality; a document instructs rather than explains.** Trim
-  the sections you touch on every edit. (`agentic-workflow:plain-english`)
+- **A document names files, commands and flows**, never a count; that goes in
+  the pull request body.
+- **A document goes to the point, unless a person asks for more** (README,
+  `docs/` page, ADR, Notion page, runbook, doc comment). Open with the
+  essential message: what the reader must do or know. State it exactly
+  (command, path, name, value) and leave out what hides it. Repair what you
+  touch. (`agentic-workflow:plain-english`)
+- **A README says** what the project is, how to install and use it, what you
+  get, how to run the tests. Edge cases, internals and reasons stay out.
+- **A reviewer never asks for more**: an edge case left out is no finding
+  unless a reader cannot do the task without it; a wrong, stale or missing
+  instruction is one.
 ## Review-driven changes {#review-driven-changes}
 
 When the human is walking the agent through pull request review feedback
