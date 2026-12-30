@@ -1,6 +1,6 @@
 <!-- AGENTS.md — generated. Do not hand-edit this file.                      -->
 <!-- Run `bin/agents-render` to regenerate from cache + deltas.              -->
-<!-- Baseline: agents-baseline-v4.3.0 (source: agents-baseline-v4.3.0)                  -->
+<!-- Baseline: agents-baseline-v4.5.0 (source: agents-baseline-v4.5.0)                  -->
 <!-- Project rules: .config/propitech/agents/deltas.md                       -->
 
 # Propitech agent baseline: org-base
@@ -374,7 +374,7 @@ Run every gate before reporting done:
 bundle exec rubocop          # Ruby style + lint
 bundle exec reek lib/        # code smells (lib/ only; spec/ excluded by default)
 bundle exec rspec            # tests + coverage
-qlty check                   # cross-language gates (same engine as Qlty Cloud)
+qlty check                   # cross-language gates
 ```
 
 See `base.md#code-style` for the never-silence rule. Specifics:
@@ -390,9 +390,6 @@ See `base.md#code-style` for the never-silence rule. Specifics:
   `.reek.yml`, recording why there and asking the human first, never as a
   per-case ignore. Where the top-level classes are the gem's distributed
   interface, leave the checks on: document every one.
-- A Qlty billing block ("out of minutes") is not a code issue. Confirm clean
-  locally with `qlty check`; other gates stay binding.
-
 
 
 <!-- BEGIN PROJECT DELTAS -->

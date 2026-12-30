@@ -1,7 +1,7 @@
 {
-  "baselineVersion": "4.3.0",
+  "baselineVersion": "4.5.0",
   "source": {
-    "ref": "agents-baseline-v4.3.0"
+    "ref": "agents-baseline-v4.5.0"
   },
   "layers": [
     "base",
@@ -9,7 +9,7 @@
   ],
   "layerHashes": {
     "base": "9e327c3c1e3228fe3439289b8e69c4d28f67a712398b70886aca9becddce5675",
-    "ruby-gem": "13b3b34e414ba5f49a3cf58ec9b8be998c17202f5c630f5cbe00892bcbf2c81d"
+    "ruby-gem": "df8297d11349660e4729898f55fde38731a011b89316e16207ce51b09dd2235f"
   },
   "skills": {
     "agentic-workflow": [
@@ -37,7 +37,8 @@
       "start-gate",
       "ticket-authoring",
       "ticket-to-pr",
-      "tool-interfaces"
+      "tool-interfaces",
+      "tower-landing"
     ],
     "rails-conventions": [
       "component",
