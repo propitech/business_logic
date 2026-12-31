@@ -19,8 +19,8 @@ callers require a coordinated version bump across all consumers.
 On top of [base.md#workflow] (which already mandates the `ai/<type>/<slug>`
 branch name and tracking work in Linear):
 
-- There is no Kamal deploy. A release is a gem publish (`gem push`) after a
-  version bump in the gemspec.
+- There is no Kamal deploy, and the gem is never published. A merged change
+  reaches an app when the app runs `bundle update business_logic`.
 - Before a breaking public-API change, validate the gem against
   `../property_management` and `../dance_school`: run their test suites with
   the local gem path-substituted in their `Gemfile`.
