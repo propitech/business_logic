@@ -8,7 +8,7 @@ module BusinessLogic
   # state — not audit-worthy.
   #
   # The table is host-owned (install it with the
-  # `business_logic:wizard:install` generator); this model maps onto it.
+  # `business_logic:wizard_install` generator); this model maps onto it.
   class WizardStepState < ActiveRecord::Base
     self.table_name = "wizard_step_states"
 
