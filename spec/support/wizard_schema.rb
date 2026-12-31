@@ -2,7 +2,7 @@
 
 # In-memory database + schema backing the WizardStepState / Wizard specs.
 # The host app owns this table in real use (via the
-# business_logic:wizard:install generator); here we materialise an
+# business_logic:wizard_install generator); here we materialise an
 # equivalent table so the AR-backed model and engine can be exercised.
 
 require "active_record"

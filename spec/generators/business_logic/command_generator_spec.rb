@@ -13,6 +13,7 @@ RSpec.describe BusinessLogic::CommandGenerator do
 
     it { is_expected.to contain(/class Commands::CreateUser < ApplicationCommand/) }
     it { is_expected.to contain(/^  option :actor$/) }
+    it { is_expected.to contain(/# dependency :contract, default: -> \{ Contracts::CreateUser\.new \}$/) }
   end
 
   describe "spec file" do
