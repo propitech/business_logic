@@ -5,7 +5,7 @@ class <%= class_name %> < ApplicationCommand
 
   # option     :user
   # option     :form
-  # dependency :contract, default: -> { Contracts::<%= class_name.sub(/^Commands::/, "") %>Contract.new }
+  # dependency :contract, default: -> { Contracts::<%= class_name.sub(/^Commands::/, "") %>.new }
 
   # def execute
   #   attrs   = yield validate
