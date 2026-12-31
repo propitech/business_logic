@@ -1,7 +1,7 @@
 {
-  "baselineVersion": "4.5.0",
+  "baselineVersion": "4.6.0",
   "source": {
-    "ref": "agents-baseline-v4.5.0"
+    "ref": "agents-baseline-v4.6.0"
   },
   "layers": [
     "base",
@@ -23,6 +23,7 @@
       "engineering-assessment",
       "flagged-todo",
       "gates",
+      "house-rules",
       "landing-handover",
       "lane-protocol",
       "linear-update",
