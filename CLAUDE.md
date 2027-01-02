@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-Auto-loaded by Claude Code at session start. Source of truth for
-agent behaviour is [`AGENTS.md`](AGENTS.md) — read it in full.
+Auto-loaded by Claude Code at session start. This repository's own
+agent rules are in [`AGENTS.md`](AGENTS.md) — read it in full.
 
 @AGENTS.md
 
@@ -9,8 +9,8 @@ agent behaviour is [`AGENTS.md`](AGENTS.md) — read it in full.
 
 ## Claude-Code-specific notes
 
-These deltas apply only when the harness is Claude Code. Everything
-else lives in `AGENTS.md`.
+These deltas apply only when the harness is Claude Code. The
+repository's other rules live in `AGENTS.md`.
 
 ### Working style
 
