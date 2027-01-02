@@ -12,9 +12,9 @@ rule here differs from one of them, the rule here wins.
 
 `business_logic` is a standalone Ruby gem that provides the
 `BusinessLogic::Command` base class and dry-rb integrations consumed by
-Propitech Rails apps (`property_management`, `dance_school`). It is a library
-— no web layer, no database. The public API is a contract; changes that break
-callers require a coordinated version bump across all consumers.
+Propitech Rails apps. It is a library — no web layer, no database. The public
+API is a contract; changes that break callers require a coordinated version
+bump across all consumers.
 
 **Plan first for non-trivial work**: follow
 `agentic-workflow:plan-first`. {#plan-first}
@@ -27,9 +27,9 @@ work in Linear):
 
 - There is no Kamal deploy, and the gem is never published. A merged change
   reaches an app when the app runs `bundle update business_logic`.
-- Before a breaking public-API change, validate the gem against
-  `../property_management` and `../dance_school`: run their test suites with
-  the local gem path-substituted in their `Gemfile`.
+- Before a breaking public-API change, validate the gem against every app
+  whose `Gemfile` names `business_logic`: run each app's test suite with the
+  local gem path-substituted in its `Gemfile`.
 - Never set work aside with `git stash`: worktrees share one stack. Commit it.
 
 ## Stack contract {#stack-contract}
@@ -93,6 +93,5 @@ added, or with more lines added than deleted, outside the paths
 ## References {#references}
 
 - [README.md](README.md) — public API documentation.
-- Consumer repos: `../property_management`, `../dance_school`.
-- Work tracking: **Linear** (Propitech workspace, team `PRO`) — see
+- Work tracking: **Linear** (Propitech workspace, team `TOOL`) — see
   `agentic-workflow:plan-first`.
