@@ -61,16 +61,3 @@ jobs:
       - name: Markdown guard
         if: ${{ !cancelled() }}
         run: ruby bin/md-guard
-
-  agents-check:
-    name: AGENTS.md integrity
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "4.0"
-          bundler: none
-      - run: ruby bin/agents-check

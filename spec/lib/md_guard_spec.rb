@@ -245,8 +245,7 @@ RSpec.describe MdGuard, :aggregate_failures do
     it "allows each path on the list, ignoring case" do
       paths = [
         "AGENTS.md", "agents.md", "README.md", "CLAUDE.md", "CHANGELOG.md", "CODE_OF_CONDUCT.md", "TODO.md",
-        "docs/adr/0001-x.md", "docs/adr/area/0002-y.md", "lib/generators/business_logic/operation/README.md",
-        ".config/propitech/agents/deltas.md"
+        "docs/adr/0001-x.md", "docs/adr/area/0002-y.md", "lib/generators/business_logic/operation/README.md"
       ]
 
       expect(paths.reject { |path| described_class.allowed?(path) }).to be_empty

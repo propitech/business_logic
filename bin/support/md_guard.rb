@@ -11,7 +11,6 @@ class MdGuard
     AGENTS.md README.md CLAUDE.md CHANGELOG.md CODE_OF_CONDUCT.md TODO.md
     docs/adr/**/*.md
     lib/generators/**/README.md
-    .config/propitech/agents/**/*.md
   ].freeze
 
   MARKDOWN = /\.md\z/i
